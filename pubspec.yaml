@@ -1,3 +1,4 @@
+
 name: roznamcha
 description: "Roznamcha, the course app of Mobile Application Development: step 1, the welcome screen."
 publish_to: 'none'
@@ -18,3 +19,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/images/welcome.png
