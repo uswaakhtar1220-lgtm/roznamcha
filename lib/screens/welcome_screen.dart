@@ -1,15 +1,21 @@
 
 import 'package:material_ui/material_ui.dart';
 
-/// Step 1 of Roznamcha: the welcome screen.
+/// Step 1 of Roznamcha: the welcome screen, built in week 3.
+///
+/// Step 2 gives it one new thing: a callback for the button. The screen
+/// doesn't know what happens after "Get started". Whoever builds the screen
+/// decides, by passing a function in `onGetStarted` (see app_flow.dart).
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key});
+  const WelcomeScreen({super.key, required this.onGetStarted});
+
+  /// Called when the user taps "Get started". A function stored in a field.
+  final VoidCallback onGetStarted;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -17,7 +23,6 @@ class WelcomeScreen extends StatelessWidget {
           child: Column(
             children: [
               const Spacer(),
-
               Stack(
                 alignment: Alignment.center,
                 children: [
@@ -36,53 +41,38 @@ class WelcomeScreen extends StatelessWidget {
                   ),
                 ],
               ),
-
               const SizedBox(height: 32),
-
-              Column(
-                children: [
-                  Text(
-                    'Roznamcha',
-                    style: text.displaySmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: colors.primary,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Assalam o Alaikum! Keep a diary of your days.',
-                    style: text.bodyLarge?.copyWith(
-                      color: colors.onSurfaceVariant,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
+              Text(
+                'Roznamcha',
+                textAlign: TextAlign.center,
+                style: text.displaySmall?.copyWith(
+                  color: colors.primary,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-
+              const SizedBox(height: 8),
+              Text(
+                'Assalam o Alaikum! Keep a diary of your days.',
+                textAlign: TextAlign.center,
+                style: text.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
+              ),
               const SizedBox(height: 24),
-
-              Row(
+              const Row(
                 children: [
-                  const Expanded(
-                    child: FeatureItem(Icons.edit_note, 'Write'),
-                  ),
-                  const Expanded(
-                    child: FeatureItem(Icons.mood, 'Mood'),
-                  ),
-                  const Expanded(
-                    child: FeatureItem(Icons.lock_outline, 'Private'),
-                  ),
+                  Expanded(child: FeatureItem(Icons.edit_note, 'Write')),
+                  Expanded(child: FeatureItem(Icons.mood, 'Mood')),
+                  Expanded(child: FeatureItem(Icons.lock_outline, 'Private')),
                 ],
               ),
-
               const Spacer(),
-
               Row(
                 children: [
                   Expanded(
                     child: FilledButton(
-                      onPressed: () {},
+                      // TODO 1: Replace the empty function with `onGetStarted`,
+                      // the callback this screen was given. A tap then reaches
+                      // app_flow.dart.
+                      onPressed: onGetStarted,
                       child: const Text('Get started'),
                     ),
                   ),
@@ -96,7 +86,6 @@ class WelcomeScreen extends StatelessWidget {
   }
 }
 
-/// One small feature: an icon above a label.
 class FeatureItem extends StatelessWidget {
   const FeatureItem(this.icon, this.label, {super.key});
 
@@ -106,15 +95,11 @@ class FeatureItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-
     return Column(
       children: [
         Icon(icon, size: 32, color: colors.primary),
         const SizedBox(height: 4),
-        Text(
-          label,
-          style: Theme.of(context).textTheme.labelLarge,
-        ),
+        Text(label, style: Theme.of(context).textTheme.labelLarge),
       ],
     );
   }
