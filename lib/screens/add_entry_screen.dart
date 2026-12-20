@@ -7,7 +7,7 @@ import '../widgets/mood_icon.dart';
 ///
 /// It is week 4's form pattern again: a Form with a key, one controller per
 /// field, a validator, and a callback for the result. The new part is how it
-/// ends: it hands the entry back through onSave, then closes itself.
+/// ends: it hands the entry back through `onSave`, then closes itself.
 class AddEntryScreen extends StatefulWidget {
   const AddEntryScreen({super.key, required this.onSave});
 
@@ -43,11 +43,9 @@ class _AddEntryScreenState extends State<AddEntryScreen> {
 
   /// Runs when the user taps Save.
   void _save() {
-    // TODO 7: If the form validates (as _submit does in
-    // name_form_screen.dart), make an Entry from the trimmed text of the
-    // two controllers, DateTime.now() as its date, and _mood. Hand it
-    // back with widget.onSave(...). Then close this screen with
-    // Navigator.pop(context).
+    // Two jobs, in this order: report, then close. `widget.onSave` hands
+    // the new entry to whoever opened this screen, and `Navigator.pop` takes
+    // this screen off the stack.
     if (_formKey.currentState!.validate()) {
       widget.onSave(
         Entry(
