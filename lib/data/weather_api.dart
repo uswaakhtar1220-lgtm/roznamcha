@@ -26,21 +26,13 @@ Dio createWeatherDio() {
 
 /// Asks the weather service for the current weather in the city.
 ///
-/// The function is async: it returns a Future at once, and the Future gets
+/// The function is `async`: it returns a Future at once, and the Future gets
 /// its Weather, or an error, later, when the response has arrived.
 Future<Weather> fetchCurrentWeather(Dio dio) async {
-  // TODO 5: Send the request and wait for the response. Call
-  // dio.get<Map<String, dynamic>>(...) with the path '/v1/forecast' and
-  // queryParameters: a map with 'latitude' (cityLatitude), 'longitude'
-  // (cityLongitude) and 'current' ('temperature_2m'). Put await in front
-  // of the call, and keep the result in response. Dio has already decoded
-  // the JSON: response.data! is the map. Return
-  // Weather.fromJson(response.data!). Replace the throw line below.
-  //
-  // TODO 7: A request can fail. Put the lines of TODO 5 inside
-  // try { ... }, and add on DioException catch (error) { ... } after it.
-  // In the catch block, throw a WeatherException whose message is
-  // weatherErrorMessage(error), so the app has words to show.
+  // `await` pauses this function until the response has arrived. Dio has
+  // already decoded the JSON, so `response.data!` is the map. A request can
+  // fail: the `catch` block turns dio's exception into one with words the
+  // app can show.
   try {
     final response = await dio.get<Map<String, dynamic>>(
       '/v1/forecast',
@@ -58,17 +50,11 @@ Future<Weather> fetchCurrentWeather(Dio dio) async {
 
 /// Says what went wrong with a request, in words for the user.
 ///
-/// When a request fails, dio throws a DioException. Its type says which
+/// When a request fails, dio throws a DioException. Its `type` says which
 /// kind of failure it was.
 String weatherErrorMessage(DioException error) {
-  // TODO 6: Return a sentence that fits error.type, with a switch:
-  // DioExceptionType.connectionError gives 'No internet connection.';
-  // connectionTimeout and receiveTimeout both give
-  // 'The weather service is too slow.'; badResponse gives
-  // 'The weather service has a problem (500).', with the real status code
-  // from error.response?.statusCode in place of 500. Any other type gives
-  // the sentence below: keep it as the default. Replace the return line
-  // below.
+  // One sentence for each kind of failure the app can name. The enum has
+  // more values than these, so the `switch` needs a `default`.
   switch (error.type) {
     case DioExceptionType.connectionError:
       return 'No internet connection.';
@@ -76,8 +62,8 @@ String weatherErrorMessage(DioException error) {
     case DioExceptionType.receiveTimeout:
       return 'The weather service is too slow.';
     case DioExceptionType.badResponse:
-      return 'The weather service has a problem '
-          '(${error.response?.statusCode}).';
+      final code = error.response?.statusCode;
+      return 'The weather service has a problem ($code).';
     default:
       return 'Could not load the weather.';
   }

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../weather.dart';
-import '../weather_api.dart';
+import '../../data/weather.dart';
+import '../../data/weather_api.dart';
 
 /// The line under the greeting that shows the current temperature.
 ///
@@ -10,7 +10,7 @@ import '../weather_api.dart';
 /// [WeatherDataRow] and [WeatherErrorRow].
 ///
 /// The line doesn't know where the weather comes from. It calls
-/// loadWeather, and whoever built the line decides: the app passes a
+/// `loadWeather`, and whoever built the line decides: the app passes a
 /// function that asks the internet, and the tests pass one that doesn't.
 class WeatherLine extends StatefulWidget {
   const WeatherLine({super.key, required this.loadWeather});
@@ -23,24 +23,23 @@ class WeatherLine extends StatefulWidget {
 }
 
 class _WeatherLineState extends State<WeatherLine> {
-  // The state: the Future of the weather. late promises Dart that
+  // The state: the Future of the weather. `late` promises Dart that
   // initState gives the field its value before anything reads it.
   late Future<Weather> _weather;
 
   @override
   void initState() {
     super.initState();
-    // Start loading once, when the line first appears. Not in build:
-    // build runs again on every rebuild, and each run would send a new
+    // Start loading once, when the line first appears. Not in `build`:
+    // `build` runs again on every rebuild, and each run would send a new
     // request.
     _weather = widget.loadWeather();
   }
 
   /// Loads the weather again. The "Try again" button calls it.
   void _retry() {
-    // TODO 4: Start a new load: call widget.loadWeather() again and put
-    // the new Future in _weather, inside setState, so the line builds
-    // again and follows the new Future.
+    // A new Future is a new try. `setState` makes the line build again, and
+    // the FutureBuilder follows the new Future.
     setState(() {
       _weather = widget.loadWeather();
     });
@@ -50,21 +49,15 @@ class _WeatherLineState extends State<WeatherLine> {
   Widget build(BuildContext context) {
     return SizedBox(
       height: 48,
-      // A FutureBuilder listens to a Future. It calls builder now, and
-      // again when the Future completes. snapshot says how far the Future
+      // A FutureBuilder listens to a Future. It calls `builder` now, and
+      // again when the Future completes. `snapshot` says how far the Future
       // is at that moment.
       child: FutureBuilder<Weather>(
         future: _weather,
         builder: (context, snapshot) {
-          // TODO 3: Return the row for the state the Future is in. While
-          // snapshot.connectionState is ConnectionState.waiting, return
-          // const WeatherLoadingRow(). Check this first: after "Try
-          // again", the snapshot still holds the old error while the new
-          // Future is waiting. If snapshot.hasError, return a
-          // WeatherErrorRow with error: snapshot.error and
-          // onRetry: _retry. Otherwise the weather has arrived: return
-          // WeatherDataRow(weather: snapshot.data!). Replace the return
-          // lines below.
+          // One row for each state of the Future. `waiting` is checked
+          // first: after "Try again", the snapshot still holds the old error
+          // while the new Future is waiting.
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const WeatherLoadingRow();
           }
@@ -125,7 +118,7 @@ class WeatherDataRow extends StatelessWidget {
       children: [
         Icon(Icons.thermostat, size: 20, color: colors.onSurfaceVariant),
         const SizedBox(width: 8),
-        // round gives the nearest whole number: 19.9 becomes 20.
+        // `round` gives the nearest whole number: 19.9 becomes 20.
         Text(
           '${weather.temperature.round()}${weather.unit} in $cityName',
           style: text.bodyLarge,
@@ -149,7 +142,7 @@ class WeatherDataRow extends StatelessWidget {
 /// State 3: loading failed. It says why, and offers "Try again".
 ///
 /// Like week 4's buttons, the row doesn't know what trying again does. It
-/// calls onRetry, and whoever built the row decides.
+/// calls `onRetry`, and whoever built the row decides.
 class WeatherErrorRow extends StatelessWidget {
   const WeatherErrorRow({
     super.key,
@@ -165,8 +158,8 @@ class WeatherErrorRow extends StatelessWidget {
 
   /// The sentence the row shows.
   String get _message {
-    // Copy the field into a local variable, so is can promote it (week 2),
-    // and .message compiles.
+    // Copy the field into a local variable, so `is` can promote it (week 2),
+    // and `.message` compiles.
     final error = this.error;
     if (error is WeatherException) {
       return error.message;

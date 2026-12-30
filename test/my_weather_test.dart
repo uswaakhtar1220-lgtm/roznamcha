@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:roznamcha/weather.dart';
+import 'package:roznamcha/data/weather.dart';
 
 // This test file is yours: TODO 2 asks you to add one test to it. The first
 // test is an example of the shape. It passes when TODO 1 is done.
